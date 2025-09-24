@@ -1,0 +1,97 @@
+/* App layout with left sidebar */
+.app {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  gap: 1rem;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 1rem;
+  min-height: 100vh;
+}
+
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.control-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.buttons {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.meta {
+  opacity: 0.8;
+}
+
+.title {
+  margin: 0 0 1rem;
+  font-size: 1.5rem;
+}
+
+.grid-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: 300px;
+}
+
+/* Grid: 20 columns by 10 rows (set columns inline) */
+.grid {
+  display: grid;
+  grid-auto-rows: minmax(28px, 1fr);
+  width: min(30vw, 800px);
+  aspect-ratio: auto;
+  background-color: transparent;
+}
+
+/* Cells with crisp borders */
+.cell {
+  border: 1px solid rgba(241, 196, 196, 0.35);
+  background-clip: padding-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--cell-font, 0.9rem);
+  font-weight: 600;
+  position: relative;
+}
+
+/* Improve contrast in light mode */
+@media (prefers-color-scheme: light) {
+  .cell {
+    border-color: rgba(0, 0, 0, 0.25);
+  }
+}
+
+/* Top and bottom row highlighting */
+.row-top,
+.row-bottom {
+  background-color: rgb(0, 255, 0);
+}
+
+/* Diagonal: fill cell blue with readable text */
+.diag-blue {
+  background-color: #1e90ff; /* dodgerblue */
+  color: #ffffff;
+}
+
+/* Red diagonal segments */
+.diag-red {
+  background-color: #ff4136; /* vivid red */
+  color: #ffffff;
+}
+
+/* Ensure red overrides blue when both apply */
+.diag-blue.diag-red,
+.diag-red.diag-blue {
+  background-color: #ff4136;
+  color: #ffffff;
+}
